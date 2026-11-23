@@ -30,7 +30,9 @@ cd artifacts/mobile
 pnpm dev
 ```
 
-This starts the Metro bundler and opens an ngrok tunnel so your phone can reach it. A QR code will appear in the terminal.
+This starts the Metro bundler (with a cleared cache) and opens an ngrok tunnel so your phone can reach it. A QR code will appear in the terminal.
+
+After any `pnpm install` / dependency update, stop the running server with Ctrl+C and run `pnpm dev` again before reloading Expo Go. Leaving Metro running across an install leaves it with a stale module map.
 
 ### 3. Connect your phone
 

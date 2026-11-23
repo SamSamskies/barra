@@ -120,7 +120,9 @@ function waitForNgrok(expectedDomain, timeoutMs = 20000) {
 }
 
 function startExpo(extraEnv, useTunnel) {
-  const args = ['exec', 'expo', 'start', '--port', PORT];
+  // Always clear Metro's file map so pnpm reinstalls (which rewrite
+  // node_modules symlinks) don't leave a stale "module not found" cache.
+  const args = ['exec', 'expo', 'start', '--port', PORT, '--clear'];
   if (useTunnel) args.push('--tunnel');
 
   const env = {
